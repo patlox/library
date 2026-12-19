@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система учёта книг - Щелковская центральная библиотека</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <img class="logo" src="media/логотип белый.png" alt="Логотип библиотеки">
+        <h1 class="m-h1">ЩЁЛКОВСКАЯ ЦЕНТРАЛЬНАЯ БИБЛИОТЕКА</h1>
+        <p class="subtitle">Система учёта книжного фонда</p>
+    </header>
+
+    <main>
+        <section class="stats">
+            <div class="stat-card">
+                <span>Всего книг:</span>
+                <strong id="totalCount">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>В наличии:</span>
+                <strong id="availableCount">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Выдано:</span>
+                <strong id="issuedCount">0</strong>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Добавить книгу в фонд</h2>
+            <form id="addBookForm" class="book-form">
+                <div class="form-group">
+                    <label for="title">Название</label>
+                    <input type="text" id="title" placeholder="Например: Маленький принц">
+                </div>
+                <div class="form-group">
+                    <label for="author">Автор</label>
+                    <input type="text" id="author" placeholder="Например: Антуан де Сент-Экзюпери">
+                </div>
+                <div class="form-group">
+                    <label for="year">Год издания</label>
+                    <input type="number" id="year" placeholder="1943">
+                </div>
+                <div class="form-group">
+                    <label for="cover">Обложка (URL, необязательно)</label>
+                    <input type="text" id="cover" placeholder="media/book.jpg">
+                </div>
+                <button type="submit" class="btn btn-primary">Добавить</button>
+            </form>
+            <p class="error-message" id="formError"></p>
+        </section>
+        <section class="panel">
+            <h2>Поиск и фильтрация</h2>
+            <div class="search-row">
+                <input type="text" id="searchInput" placeholder="Поиск по названию...">
+                <button type="button" class="btn" id="searchBtn">Найти</button>
+                <button type="button" class="btn" id="resetSearchBtn">Сбросить</button>
+            </div>
+            <p class="search-message" id="searchMessage"></p>
+            <div class="filter-row">
+                <button type="button" class="btn" id="showAllBtn">Все книги</button>
+                <button type="button" class="btn" id="showAvailableBtn">Только в наличии</button>
+                <button type="button" class="btn" id="showIssuedBtn">Только выданные</button>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>Книжный фонд</h2>
+            <div id="booksList" class="books-list"></div>
+        </section>
+        <section class="panel map-section">
+            <h2>Где нас найти?</h2>
+            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A96c5a012322d2c0c173d9dab013bd9ff95bab623be58a22183811dddb3c45c5e&amp;source=constructor"
+                    class="map" width="700" height="400" frameborder="0"></iframe>
+        </section>
+    </main>
+
+    <footer>
+        <p>© МБУК ГОЩ ЩЦБ. Все права защищены.</p>
+        <p>Телефон: 8 (496) 566-73-66</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
